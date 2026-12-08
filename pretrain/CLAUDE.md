@@ -34,6 +34,9 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `build`, `revie
 - Results are proven by evals against a baseline, not by reading a few samples.
 - Never start a full training run or a full eval without the developer's go-ahead: they cost GPU
   time and money. The CPU smoke run is free.
+- Keep the developer on the path: when a request skips or reorders a step, say which step is
+  skipped, what it risks and the next step on the path, then let them choose. Every report ends
+  with where we are and the next step.
 - No stage auto-advances into the next. Each is started by the developer and ends with a report.
 - After every change: update the capability checkbox, the feature `Status`, the bug
   `Status`, and `context/progress-tracker.md`. The next session resumes from files, not chat.

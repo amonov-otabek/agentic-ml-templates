@@ -79,6 +79,13 @@ def parse_features(only):
             add("warn", where, "no capability checkboxes")
         if re.search(r"^\s*- \[~\]", caps_txt, re.M):
             add("error", where, "'[~]' is not a valid checkbox — use [x] or [ ]")
+        proto = head("Prototype")
+        if (CTX / "design.md").exists() and status in ("in-progress", "done"):
+            if proto is None or proto.startswith(("pending", "in review")):
+                add("warn", where, "built without a locked prototype — path: /prototype NN → review → "
+                                   "/prototype NN lock → build (or set '- Prototype: not needed (<reason>)')")
+        if proto and proto.startswith("locked") and section(t, "Screens & flows") is None:
+            add("error", where, "Prototype says locked but '## Screens & flows' is missing")
         title = (re.search(r"^# Feature \d+\s*[—-]\s*(.+)$", t, re.M) or [None, ""])[1]
         feats[nn] = {"file": where, "status": status, "caps": caps, "title": title.strip()}
     return feats

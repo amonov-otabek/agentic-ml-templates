@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build a feature from its capability checklist. Use when the developer says "build FEAT-NN", "build feature NN", "/build NN" or asks to build one capability of a feature. Builds the unticked capabilities one by one (code → test at the mirrored path → gates → tick with evidence), runs the design check once for UI features, runs kit_check, updates the tracker, reports and stops. Never starts /review or /solve by itself.
+description: Build a feature from its capability checklist (UI features must have a locked prototype first — see the prototype skill). Use when the developer says "build FEAT-NN", "build feature NN", "/build NN" or asks to build one capability of a feature. Builds the unticked capabilities one by one (code → test at the mirrored path → gates → tick with evidence), runs the design check once for UI features, runs kit_check, updates the tracker, reports and stops. Never starts /review or /solve by itself.
 argument-hint: "FEAT-NN [capability text]"
 allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(python3 .claude/skills/design-check/scripts/design_lint.py *)
 ---
@@ -18,7 +18,12 @@ this skill is the order of work so no step is skipped. Arguments: `$ARGUMENTS`.
    depends on. UI work: `context/design.md` §1 Design direction is filled.
 3. Every `Depends on: FEAT-MM` is `done` in `context/progress-tracker.md` — if not, warn and
    ask whether to continue.
-4. Baseline: `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN`. Errors that
+4. UI feature (the template has `context/design.md` and the feature has screens): its header
+   must say `- Prototype: locked …` and it must have a filled `## Screens & flows` section.
+   `pending` or `in review` → stop: tell the developer the path is `/prototype NN` → review on
+   the canvas → `/prototype NN lock` → build. Build anyway only if they say so explicitly;
+   record that in the Session notes.
+5. Baseline: `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN`. Errors that
    were there before you started are drift: report them and ask; never fix silently.
 
 ## 1. Read (once, not per capability)
@@ -33,7 +38,9 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
 1. **Plan** — files to touch per `architecture.md`; anything the docs don't settle that
    changes behaviour, contract, schema, security or money → ask (options + recommendation),
    then continue with the next capability while you wait.
-2. **Code** — smallest change that delivers the capability; reuse existing services
+2. **Code** — smallest change that delivers the capability; screens, modals, states and clicks
+   exactly as `## Screens & flows` and its artboards say — anything they do not cover is a
+   question for the developer, never an invention; reuse existing services
    instead of duplicating calls or transformations.
 3. **Test** — happy path + at least one edge case, at the mirrored path in `test/`.
 4. **Every gate in `AGENTS.md` §5 that applies**, on changed files and related tests, one
