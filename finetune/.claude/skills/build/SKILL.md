@@ -23,7 +23,11 @@ this skill is the order of work so no step is skipped. Arguments: `$ARGUMENTS`.
    `pending` or `in review` → stop: tell the developer the path is `/prototype NN` → review on
    the canvas → `/prototype NN lock` → build. Build anyway only if they say so explicitly;
    record that in the Session notes.
-5. Baseline: `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN`. Errors that
+5. Backend feature (its header has a `- Contract:` line): it must say `locked …` (or `not needed`)
+   and `## Contract` must start with `Locked`. `pending` or `in review` → stop: the path is
+   `/contract NN` → the developer reviews → `/contract NN lock` → build. Build anyway only if
+   they say so explicitly; record that in the Session notes.
+6. Baseline: `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN`. Errors that
    were there before you started are drift: report them and ask; never fix silently.
 
 ## 1. Read (once, not per capability)
@@ -40,7 +44,8 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
    then continue with the next capability while you wait.
 2. **Code** — smallest change that delivers the capability; screens, modals, states and clicks
    exactly as `## Screens & flows` and its artboards say — anything they do not cover is a
-   question for the developer, never an invention; reuse existing services
+   question for the developer, never an invention; endpoints, fields, status codes, error codes and tables exactly as the
+   locked `## Contract` says, with the same rule for anything it does not cover; reuse existing services
    instead of duplicating calls or transformations.
 3. **Test** — happy path + at least one edge case, at the mirrored path in `test/`.
 4. **Every gate in `AGENTS.md` §5 that applies**, on changed files and related tests, one

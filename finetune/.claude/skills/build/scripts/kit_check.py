@@ -86,6 +86,14 @@ def parse_features(only):
                                    "/prototype NN lock → build (or set '- Prototype: not needed (<reason>)')")
         if proto and proto.startswith("locked") and section(t, "Screens & flows") is None:
             add("error", where, "Prototype says locked but '## Screens & flows' is missing")
+        contract = head("Contract")
+        if contract is not None:
+            body = section(t, "Contract") or ""
+            if status in ("in-progress", "done") and contract.startswith(("pending", "in review")):
+                add("warn", where, "built without a locked contract — path: /contract NN → review → "
+                                   "/contract NN lock → build (or set '- Contract: not needed (<reason>)')")
+            if contract.startswith("locked") and not body.lstrip().startswith("Locked"):
+                add("error", where, "Contract says locked but '## Contract' does not start with 'Locked <date>'")
         title = (re.search(r"^# Feature \d+\s*[—-]\s*(.+)$", t, re.M) or [None, ""])[1]
         feats[nn] = {"file": where, "status": status, "caps": caps, "title": title.strip()}
     return feats
