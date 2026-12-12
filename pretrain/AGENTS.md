@@ -38,6 +38,20 @@ Every stage ends by updating the feature `Status`, `context/progress-tracker.md`
 `## Next` line, running the free consistency check `python3 .claude/skills/feature-build/scripts/kit_check.py` (zero errors),
 then stops.
 
+### Lanes — how much process a change needs
+
+Say which lane you are in, and why, in the first line of your reply. The developer can move
+it up or down.
+
+| Lane | When | Path |
+| --- | --- | --- |
+| **Small** | one small change: a typo, copy, a style token, config, a bug with an obvious one-place fix — no new screen, endpoint, table or dependency, no open decision | change → test if it is logic → gates on the changed files → `kit_check` → one Session notes line. No prototype, contract or plan |
+| **Medium** | one capability inside a feature that is already locked, or a bug that needs a few files | build that capability (or `/solve` the bug) → `/review` |
+| **Large** | a new feature, screen, flow, endpoint or table; anything touching schema, money, security or permissions | the full path, and build shows its plan and waits for "go" before writing code |
+
+If a change outgrows its lane (a "small" fix turns out to need a new field or screen), stop,
+say so, and continue in the right lane.
+
 ### Feature status (derived, never guessed)
 
 | Status | Meaning |
@@ -64,7 +78,7 @@ evidence: a file path and a passing test or command.
 - Feature: FEAT-NN · Capability: <capability text>
 - Severity: critical | important | minor
 - Status: open | needs-decision | solved | wont-fix
-- Found: YYYY-MM-DD by /review
+- Found: YYYY-MM-DD by /review | developer
 - Where: `path/to/file:line`
 - Expected: …
 - Actual: …
@@ -80,7 +94,7 @@ Bug IDs are `BUG-<NN>-<n>`, never reused.
 | --- | --- |
 | Feature header, Goal, Capability wording, Contract, Notes, Implementation home | developer; agents propose edits, never apply them silently |
 | Capability checkboxes, `Status`, `## Check log` | build, review, solve |
-| `context/bugs.md` | `/review` (new bugs, design findings included); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
+| `context/bugs.md` | `/review` (new bugs, design findings included); `/solve` (a bug the developer describes); `/solve` (Status, Decision, Fix); developer (`wont-fix`) |
 | `context/progress-tracker.md` | every stage that changes state |
 | `context/memory/*.md` | after a build or a solve, new knowledge only |
 | `architecture.md`, `*-rules.md`, `project-*.md`, `data.md` | developer; agents only with explicit approval |
@@ -100,7 +114,9 @@ changed since you read it, re-read and re-apply.
 5. Capabilities: each `[x]` is proven by code + a test or command
 6. Standards: placement per `context/architecture.md`; every hyperparameter in a config file;
    every run logged with config, commit, data hash and seed; no weights or datasets in git;
-   no unlinked TODO/FIXME;
+   no unlinked TODO/FIXME; no code nobody asked for (unused options, wrappers,
+   speculative abstractions, a new dependency for a few lines — `project-standards.md` → Write
+   the smallest complete change);
    duplicated operational mechanics (the same loading, tokenising or metric code in two places)
    fail: extract one shared function and call it from both
 7. Data: datasets, formats, splits and licences match `context/data.md`
@@ -130,11 +146,13 @@ continue only after approval. Code never drifts from docs silently.
 
 - Stop at stage boundaries; the developer starts the next stage.
 - **Keep the developer on the path.** The path is in `CLAUDE.md` → The pipeline. When a request
-  skips or reorders a step (build before `/setup`, `/solve`
+  skips or reorders a step of its lane (build before `/setup`, `/solve`
   before `/review`, a code change that belongs to no feature, a new idea mid-build), do not
   silently follow and do not refuse: say in one or two lines **which step is being skipped, what
   that risks, and the next step on the path**, then ask "follow the path, or continue anyway?".
   If they continue anyway, do it and record the deviation in the tracker's Session notes.
 - Every report ends with one line: **where we are on the path and the single next step.**
 - Report failures plainly, with output.
+- Every report ends with a **Skipped / not checked** line: what was left out or could not be
+  verified, and any risk the developer must know — or "nothing".
 - Unknowns are marked TBD and surfaced, never invented.
