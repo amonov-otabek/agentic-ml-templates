@@ -1,8 +1,8 @@
 ---
 name: build
-description: Build a feature from its capability checklist (UI features must have a locked prototype first — see the prototype skill). Use when the developer says "build FEAT-NN", "build feature NN", "/build NN" or asks to build one capability of a feature. Builds the unticked capabilities one by one (code → test at the mirrored path → gates → tick with evidence), runs the design check once for UI features, runs kit_check, updates the tracker, reports and stops. Never starts /review or /solve by itself.
+description: Build a feature from its capability checklist (UI features must have a locked prototype first — see the prototype skill). Use when the developer says "build FEAT-NN", "build feature NN", "/build NN" or asks to build one capability of a feature. Builds the unticked capabilities one by one (code → test at the mirrored path → gates → tick with evidence), runs the design lint for UI changes, runs kit_check, updates the tracker, reports and stops. Never starts /review or /solve by itself.
 argument-hint: "FEAT-NN [capability text]"
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(python3 .claude/skills/design-check/scripts/design_lint.py *)
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" *), Bash(python3 .claude/skills/feature-build/scripts/design_lint.py *)
 ---
 
 # Build
@@ -50,7 +50,7 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
 3. **Test** — happy path + at least one edge case, at the mirrored path in `test/`.
 4. **Every gate in `AGENTS.md` §5 that applies**, on changed files and related tests, one
    heavy check at a time. Gate numbers differ per template, so go by name: UI files changed →
-   the design-lint gate (`python3 .claude/skills/design-check/scripts/design_lint.py`); a
+   the design-lint gate (`python3 .claude/skills/feature-build/scripts/design_lint.py`); a
    prompt, model, retrieval, agent or tool changed (`context/ai-rules.md` exists) → the evals
    gate: run the smoke suite, compare with the baseline, ask before the full suite.
 5. **Tick** `[x]` only when every gate is green. Failing after one corrective attempt →
@@ -58,14 +58,7 @@ work: `ui-rules.md` + `ui-context.md` + `design.md`, or `api-rules.md` + `api-co
 6. Update the registries you touched (endpoints in `api-context.md`, components in
    `ui-context.md`).
 
-## 3. Design check — UI features only, once
-
-If this build changed UI files: run the `design-check` skill **once** (`/design-check NN`),
-apply its safe fixes, re-run the design lint only, and write each decision into
-`context/bugs.md` as `needs-decision` (`Found: <date> by design-check`). Never run it per
-capability.
-
-## 4. Close
+## 3. Close
 
 1. Feature `Status` (derived: todo / in-progress / done), `progress-tracker.md` row, one
    Session notes line, and the `## Next` line (usually `/review NN`).
@@ -73,14 +66,13 @@ capability.
 3. `python3 "${CLAUDE_SKILL_DIR}/scripts/kit_check.py" --feature NN` → zero errors. Fix
    what your build caused; report anything older.
 
-## 5. Report and stop
+## 4. Report and stop
 
 ```
 BUILD — FEAT-NN <title>
 Built:     [x] <capability> — <file> · <test that proves it>
 Not built: [ ] <capability> — <failed gate / question>
 Gates:     lint ✓ · typecheck ✓ · build ✓ · tests ✓ · design lint ✓ (UI) · evals ✓ <scores vs baseline> (AI)
-Design check: pass | <n> fixes applied, <n> decisions → bugs.md
 kit-check: 0 errors
 Questions: <decisions waiting for the developer>
 Next: /review NN
