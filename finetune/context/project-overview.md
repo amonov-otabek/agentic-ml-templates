@@ -20,7 +20,7 @@ against the base model and exported to Ollama.
 2. Train on a GPU from a config file: an LLM adapter, an embedding model, or a reranker.
 3. Evaluate against the base model on the test split and the regression prompts.
 4. Export: merge, convert to GGUF, quantise, register in Ollama; publish the model card.
-5. Serve through `local-llm-api` or a RAG template with `LLM_PROVIDER=ollama`.
+5. Serve through `python-local-llm-api` or a RAG template with `LLM_PROVIDER=ollama`.
 
 ## Roles
 
@@ -42,4 +42,4 @@ against the base model and exported to Ollama.
 
 ## Out of scope
 
-- Training an LLM from zero (see `pretrain`). Serving infrastructure (see `local-llm-api`).
+- Training an LLM from zero (see `pretrain`). Serving infrastructure (see `python-local-llm-api`).

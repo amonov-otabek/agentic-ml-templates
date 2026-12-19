@@ -40,4 +40,4 @@ can chat, evaluate it, and export it to Ollama.
 
 ## Out of scope
 
-- Fine-tuning ready models (see `finetune`). Serving infrastructure (see `local-llm-api`).
+- Fine-tuning ready models (see `finetune`). Serving infrastructure (see `python-local-llm-api`).

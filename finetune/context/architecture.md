@@ -129,5 +129,5 @@ src/finetune/export/gguf.py          → test/export/gguf_spec.py
 - **`trl` + `peft` + `transformers` directly** — no extra training framework on top.
 - **Compare with the base model, always** — a fine-tune that does not beat its base on the test split is not exported.
 - **Embedding and reranker fine-tuning are first-class** — for RAG they often help more than tuning the LLM.
-- **GGUF → Ollama as the serving path** — matches `local-llm-api` and the RAG templates' Ollama provider.
+- **GGUF → Ollama as the serving path** — matches `python-local-llm-api` and the RAG templates' Ollama provider.
 - **MLflow for tracking** — self-hostable; Weights & Biases is a developer decision.

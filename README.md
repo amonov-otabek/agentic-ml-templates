@@ -12,7 +12,7 @@ Each folder is a project starting point with `CLAUDE.md`, `AGENTS.md`, `context/
 How they connect to `agentic-ai-templates`:
 
 ```
-rag-*-api (FEAT-11 training data export) → finetune → Ollama → local-llm-api / rag-*-api (LLM_PROVIDER=ollama)
+rag-*-api (FEAT-11 training data export) → finetune → Ollama → python-local-llm-api / rag-*-api (LLM_PROVIDER=ollama)
 ```
 
 Rules that differ from the API templates:
