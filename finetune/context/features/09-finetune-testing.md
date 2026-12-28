@@ -18,8 +18,8 @@ A fast, offline test suite with tiny models, plus an e2e test of the whole pipel
 - [ ] `test/` follows `context/architecture.md` → Test structure exactly.
 - [ ] Unit tests use tiny randomly initialised models and tiny fixtures: no downloads, no GPU, seconds to run.
 - [ ] Data tests cover schema rejects, duplicates, PII handling and split leakage (a group never crosses splits).
-- [ ] E2E runs the smoke config through prepare → train → eval → export on CPU.
-- [ ] CI runs lint, types, tests and the smoke run.
+- [ ] E2E runs the smoke config through prepare → train → eval → export stub on CPU.
+- [ ] CI (`.github/workflows/ci.yml`) runs lint, format check, types, tests and the smoke run on CPU with `uv sync --locked`; it has no GPU step, no model or dataset download, no judge call and no secrets.
 - [ ] `ruff check`, `ruff format --check`, `mypy`, the CPU smoke run, and `pytest --ignore=test/e2e` pass.
 
 ## Contract

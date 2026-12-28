@@ -15,9 +15,9 @@ Make search understand your vocabulary: fine-tune the embedding model on query /
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] `embeddings train` fine-tunes the pinned base embedding model with `SentenceTransformerTrainer` on `retrieval` data (MultipleNegativesRankingLoss by default; loss is config).
-- [ ] Hard negatives from the dataset are used; optional mining of extra hard negatives with the base model is a config switch.
-- [ ] An IR evaluator reports nDCG@10, MRR@10 and recall@10 on the validation split during training.
+- [ ] `embeddings train` fine-tunes the pinned base embedding model with `SentenceTransformerTrainer` on `retrieval` data (MultipleNegativesRankingLoss by default; loss is config) — proven on a tiny random encoder in the smoke stage.
+- [ ] Hard negatives from the dataset are used; optional mining of extra hard negatives is a config switch that mines for the `train` split only, from the fixed candidate corpus, with the base model.
+- [ ] An IR evaluator reports nDCG@10, MRR@10 and recall@10 on the validation split during training, against the fixed candidate corpus of the dataset version.
 - [ ] The output keeps the base model's dimension and normalisation unless the config says otherwise; the model card states both.
 - [ ] `ruff check`, `ruff format --check`, `mypy`, the CPU smoke run, and `pytest --ignore=test/e2e` pass.
 
@@ -27,7 +27,10 @@ See `context/architecture.md` and `context/ai-rules.md` and `context/data.md`.
 
 ## Notes
 
-None.
+- A real `embeddings train` downloads the base model and needs a GPU: ask first. This feature
+  registers the embedding training stage in the smoke run.
+- A tuned embedding model changes every stored vector: the RAG app must re-embed its corpus
+  before it serves with the new model. The model card says so.
 
 ## Implementation home
 

@@ -43,7 +43,8 @@ launch`). `kit_check.py --debt` lists them all.
   docstrings (`(batch, seq, hidden)`).
 - A `src/` layout package; entry points are thin CLI commands (`python -m <pkg>.cli …`), all
   logic in importable functions so tests can call them.
-- Config: YAML files in `configs/` validated by Pydantic models; unknown keys are an error.
+- Config: YAML files in `configs/` read with `yaml.safe_load` and validated by Pydantic models;
+  unknown keys are an error.
 - No notebooks in the pipeline. Exploration notebooks live in `notebooks/`, are never imported,
   and never hold the only copy of logic.
 - Device and dtype are explicit; code runs on CPU for smoke runs and tests.
@@ -55,6 +56,10 @@ launch`). `kit_check.py --debt` lists them all.
 - One run = one config + one seed + one data manifest → one MLflow run. Compare runs in MLflow,
   not in ad-hoc printouts.
 - Checkpoints go to `outputs/<run-id>/` (gitignored) and, when kept, to the artifact store.
+  Only the newest `save_total_limit` checkpoints are kept on disk; a run checks free disk before
+  it starts and never fills the volume.
+- Real runs (GPU, a downloaded model or dataset, a full eval, an export) start only with the
+  developer's go-ahead — `context/architecture.md` → Smoke path and go-ahead.
 
 ## Security and licences
 
@@ -62,6 +67,13 @@ launch`). `kit_check.py --debt` lists them all.
   licence is recorded before first use.
 - Loading weights: `safetensors` only; never unpickle checkpoints from untrusted sources
   (`torch.load(..., weights_only=True)` for our own).
+- Models, tokenizers and datasets are loaded at a pinned revision with `trust_remote_code` off;
+  code shipped inside a model or dataset repository is never executed without the developer's
+  approval.
+- Tokens are least-privilege: the Hugging Face token used for training is read-only; the write
+  token is used only by the publish step.
+- Dataset rows and model outputs do not go into logs, commit messages, bug reports or the
+  context files — quote a record id and the manifest hash instead.
 
 ## Testing
 

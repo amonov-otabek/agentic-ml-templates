@@ -18,8 +18,9 @@ A fast, offline test suite with a micro model and a toy corpus, plus an e2e test
 - [ ] `test/` follows `context/architecture.md` → Test structure exactly.
 - [ ] Unit tests use a 2-layer micro model and a toy corpus: no downloads, no GPU, seconds to run.
 - [ ] The loop has tests for: loss decreases on a memorisable batch, resume reproduces the next step exactly, the schedule matches its formula, weight decay groups are correct.
-- [ ] E2E runs the smoke config through corpus → tokenizer → shards → train → eval → export on CPU.
-- [ ] CI runs lint, types, tests and the smoke run.
+- [ ] Data tests cover split leakage (a document never crosses splits, the tokenizer sees the train split only) and the loader refusing shards made with another tokenizer.
+- [ ] E2E runs the smoke config through corpus → tokenizer → shards → train → eval → export stub on CPU.
+- [ ] CI (`.github/workflows/ci.yml`) runs lint, format check, types, tests and the smoke run on CPU with `uv sync --locked`; it has no GPU step, no dataset download and no secrets.
 - [ ] `ruff check`, `ruff format --check`, `mypy`, the CPU smoke run, and `pytest --ignore=test/e2e` pass.
 
 ## Contract

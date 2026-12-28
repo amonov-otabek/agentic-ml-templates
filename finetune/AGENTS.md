@@ -195,13 +195,21 @@ changed since you read it, re-read and re-apply.
 7. Data: datasets, formats, splits and licences match `context/data.md`
 8. Evals: any change to data, config, model or training code that affects results reports the
    smoke eval; a model is exported only when the full eval meets the thresholds in
-   `context/ai-rules.md`. Full training and full evals run only with the developer's go-ahead
+   `context/ai-rules.md` (a missing or unfilled threshold fails). Full training and full evals
+   run only with the developer's go-ahead; smoke numbers are never a quality claim
 
 ## 6. Decisions belong to the developer
 
 Agents never decide alone when a choice changes behaviour, the API contract, the DB schema,
 security, money, or a spec's meaning, or when there is more than one reasonable fix. Ask
 with options and a recommendation, record the answer, then act.
+
+In this project these are always the developer's, each time, never by standing permission:
+starting anything on a GPU, a full training or full eval run, downloading a base model or a
+dataset, a paid judge call, an export of real weights, publishing weights or data anywhere,
+and any change to thresholds, the regression set, accepted baselines, the split salt or ratios,
+or `context/data.md`. State the command, config, hardware, expected duration and disk, then
+wait for "go" (`context/architecture.md` → Smoke path and go-ahead).
 
 ### How to ask
 

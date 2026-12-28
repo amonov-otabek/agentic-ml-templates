@@ -19,7 +19,7 @@ for any data, training, eval or export work; `context/project-standards.md` for 
 
 | Command | What it does |
 | --- | --- |
-| `/setup` | once per project: asks you questions and fills the context files, design direction and feature list |
+| `/setup` | once per project: asks you questions and fills the context files (data contract and training rules included) and the feature list |
 | `/adopt` | once, instead of `/setup`, for code that already exists (also a Spec Kit project): imports its specs into feature files, records the structure you want, and turns the gap into reviewable work — never touches the code |
 | _"build FEAT-NN"_ | builds the unticked capabilities, ticks each one when its gates pass |
 | `/review NN` | checks every capability of FEAT-NN (ticks `[x]` only what really works) and writes each bug into `context/bugs.md` |
@@ -34,7 +34,9 @@ its `scripts/sync_skills.py`; never edit these copies): `setup`, `adopt`, `build
   (`/setup` walks you through it). Agents never guess the stack.
 - Results are proven by evals against a baseline, not by reading a few samples.
 - Never start a full training run or a full eval without the developer's go-ahead: they cost GPU
-  time and money. The CPU smoke run is free.
+  time and money. The same goes for downloading a base model or a dataset, exporting real
+  weights and publishing anything. The CPU smoke run is free
+  (`context/architecture.md` → Smoke path and go-ahead).
 - Right-size the process: say the lane first — Small (just do it), Medium (build → review) or
   Large (full path, plan approved before code) — `AGENTS.md` → Lanes.
 - Write the smallest complete change: reuse before writing, no code nobody asked for, never

@@ -12,10 +12,12 @@ venv/
 .env.local
 
 # Data, runs and weights never go in git
-data/
-outputs/
-mlruns/
-checkpoints/
+# Anchored to each template's root: an unanchored `data/` would also ignore src/<pkg>/data/ and test/data/
+/*/data/
+/*/outputs/
+/*/mlruns/
+/*/checkpoints/
+mlflow.db
 *.safetensors
 *.gguf
 *.pt
